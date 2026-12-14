@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WOODLE PARTNERS | 주식회사 우들 인플루언서 공동구매 파트너십</title>
+  <!-- Pretendard Web Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              purple: '#7C3AED',
+              purpleHover: '#6D28D9',
+              purpleLight: '#A78BFA',
+              navy: '#0F172A',
+              mint: '#10B981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      word-break: keep-all;
+    }
+
+    /* 스크롤 다운 유도 점 애니메이션 */
+    @keyframes scrollDot {
+      0%, 100% { transform: translateY(-3px); opacity: 0.4; }
+      50% { transform: translateY(3px); opacity: 1; }
+    }
+    .animate-scroll-dot {
+      animation: scrollDot 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body id="top" class="bg-brand-navy text-white antialiased selection:bg-brand-purple selection:text-white">
+
+  <!-- [GNB] 최상단 자연스러운 반투명 오버레이 내비게이션 바 -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-50 bg-black/25 backdrop-blur-sm border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- 좌측 브랜드 로고 (보라색 아이콘 삭제, 깔끔한 텍스트 로고만 유지) -->
+      <a href="#top" class="flex items-center group select-none">
+        <span class="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-white/90 transition-colors">
+          WOODLE
+        </span>
+      </a>
+
+      <!-- 중앙 메뉴 링크 (데스크톱: 기본 흰색 / 호버 시 보라) -->
+      <nav class="hidden lg:flex items-center gap-7 xl:gap-9 text-[15px] font-semibold text-white select-none">
+        <a href="#business" class="hover:text-[#A855F7] transition-colors py-2">
+          비즈니스
+        </a>
+        <a href="#products" class="hover:text-[#A855F7] transition-colors py-2">
+          제품소개
+        </a>
+        <a href="#performance" class="hover:text-[#A855F7] transition-colors py-2">
+          판매·공구실적
+        </a>
+        <a href="#group-buy-process" class="hover:text-[#A855F7] transition-colors py-2">
+          진행프로세스
+        </a>
+        <a href="#seller-benefits" class="hover:text-[#A855F7] transition-colors py-2">
+          소속베네핏
+        </a>
+        <a href="#contract-obligations" class="hover:text-[#A855F7] transition-colors py-2">
+          계약의무사항
+        </a>
+      </nav>
+
+      <!-- 우측 CTA 버튼 + 모바일 메뉴 토글 -->
+      <div class="flex items-center gap-3">
+        <a href="#apply-partner" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#6D28D9] hover:to-[#5B21B6] text-white text-xs sm:text-sm font-extrabold shadow-[0_8px_20px_rgba(109,40,217,0.3)] transition-all hover:-translate-y-0.5 select-none">
+          <span>소속 셀러 지원하기</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <!-- 모바일 햄버거 버튼 -->
+        <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="lg:hidden p-2 rounded-xl text-white hover:bg-white/10 transition-colors">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu-panel" class="hidden lg:hidden bg-slate-950/90 backdrop-blur-md border-b border-white/10 px-5 pt-2 pb-5 shadow-xl">
+      <nav class="flex flex-col divide-y divide-white/10 text-sm font-semibold text-white">
+        <a href="#business" class="mobile-nav-link py-3.5 hover:text-[#A855F7]">비즈니스</a>
+        <a href="#products" class="mobile-nav-link py-3.5 hover:text-[#A855F7]">제품소개</a>
+        <a href="#performance" class="mobile-nav-link py-3.5 hover:text-[#A855F7]">판매·공구실적</a>
+        <a href="#group-buy-process" class="mobile-nav-link py-3.5 hover:text-[#A855F7]">진행프로세스</a>
+        <a href="#seller-benefits" class="mobile-nav-link py-3.5 hover:text-[#A855F7]">소속베네핏</a>
+        <a href="#contract-obligations" class="mobile-nav-link py-3.5 hover:text-[#A855F7]">계약의무사항</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- [Section 1] 풀스크린 메인 히어로 섹션 -->
+  <section class="relative w-full h-screen min-h-[600px] max-h-[1080px] overflow-hidden flex items-center">
+    
+    <!-- 배경 풀와이드 이미지: 첨부된 키즈룸 이미지 적용 -->
+    <img 
+      src="Gemini_Generated_Image_nld85bnld85bnld8.png" 
+      alt="따뜻한 분위기의 우들 키즈룸 인테리어" 
+      class="absolute inset-0 w-full h-full object-cover object-center select-none"
+    />
+
+    <!-- 가독성을 위한 은은한 다크 오버레이 (밝은 벽면 위 흰색 텍스트 시인성 확보) -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-black/15"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/30"></div>
+
+    <!-- 좌측 메인 카피라이팅 컨테이너 (크기 축소 및 오른쪽으로 여백 이동) -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-10">
+      <div class="max-w-md sm:pl-8 lg:pl-20 xl:pl-28">
+        <!-- 상단 영문 포인트 라벨 -->
+        <p class="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-brand-purpleLight uppercase mb-2.5 drop-shadow-sm">
+          WOODLE PARTNERS
+        </p>
+
+        <!-- 메인 카피라이팅: 전체 크기 컴팩트하게 축소 -->
+        <h1 class="text-white tracking-tight leading-[1.38] mb-3.5 sm:mb-4 drop-shadow">
+          <span class="block text-xl sm:text-3xl lg:text-[34px]">
+            <strong class="font-extrabold">WOODLE</strong><span class="font-extralight text-white/95">[우들]</span>
+          </span>
+          <span class="block text-xl sm:text-3xl lg:text-[34px] font-extralight text-white/95 mt-1 sm:mt-1.5">
+            함께 성장하는 기업
+          </span>
+        </h1>
+
+        <!-- 하단 작은 카피라이팅 -->
+        <p class="text-xs sm:text-sm font-light text-white/90 leading-relaxed max-w-xs sm:max-w-sm mb-6 sm:mb-7 drop-shadow-sm">
+          좋은 상품과 신뢰를 바탕으로 최고의 서비스를 제공하겠습니다.
+        </p>
+
+        <!-- 단일 CTA 버튼 (컴팩트 사이즈) -->
+        <div>
+          <button 
+            type="button"
+            onclick="const m = document.getElementById('seller-apply-modal'); if (m) { m.classList.remove('hidden'); } else if (typeof openModal === 'function') { openModal(); }" 
+            class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-brand-purple hover:bg-brand-purpleHover active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-lg shadow-black/25 transition-all cursor-pointer"
+          >
+            <span>파트너십·샘플 신청하기</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 히어로 최하단 좌우 인디케이터 바 -->
+    <div class="absolute bottom-7 sm:bottom-9 left-0 right-0 z-10">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
+        <!-- 좌측 하단 슬라이드 포인트 -->
+        <div class="flex items-center gap-2.5 sm:pl-8 lg:pl-20 xl:pl-28">
+          <span class="text-brand-purpleLight font-extrabold text-sm tracking-tighter">^</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+        </div>
+
+        <!-- 우측 하단 SCROLL 인디케이터 (2번 단락으로 이동) -->
+        <a href="#business" class="flex items-center gap-3 text-white/85 hover:text-white transition-colors group">
+          <span class="text-[11px] font-bold tracking-[0.2em] uppercase">SCROLL</span>
+          <span class="w-8 h-8 rounded-full border border-white/50 group-hover:border-white flex items-center justify-center">
+            <span class="w-1 h-1 rounded-full bg-white animate-scroll-dot"></span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 실시간 이벤트 위임 기반 섹션 이동 및 모바일 메뉴 스크립트 -->
+  <script>
+    (function () {
+      // 모바일 메뉴 토글
+      document.addEventListener('click', function (e) {
+        const menuBtn = e.target.closest('#mobile-menu-btn');
+        const menuPanel = document.getElementById('mobile-menu-panel');
+        if (menuBtn && menuPanel) {
+          menuPanel.classList.toggle('hidden');
+          return;
+        }
+        if (e.target.closest('.mobile-nav-link') && menuPanel) {
+          menuPanel.classList.add('hidden');
+        }
+      });
+
+      // 각 메뉴가 가리키는 후보 ID 및 섹션 순서(index) 매핑 (기존 ID가 달라도 정확히 찾아 이동)
+      const sectionFallbackMap = {
+        '#business': { ids: ['business', 'about', 'company'], index: 1 },
+        '#products': { ids: ['products', 'product', 'lineup'], index: 2 },
+        '#performance': { ids: ['performance', 'ranking', 'sales', 'records'], index: 3 },
+        '#group-buy-process': { ids: ['group-buy-process', 'process'], index: 6 },
+        '#seller-benefits': { ids: ['seller-benefits', 'benefits'], index: 7 },
+        '#contract-obligations': { ids: ['contract-obligations', 'obligations'], index: 8 },
+        '#apply-partner': { ids: ['apply-partner', 'apply', 'contact'], index: 9 }
+      };
+
+      document.addEventListener('click', function (e) {
+        const anchor = e.target.closest('a[href^="#"]');
+        if (!anchor) return;
+
+        const href = anchor.getAttribute('href');
+        if (!href) return;
+
+        // 최상단 이동
+        if (href === '#top' || href === '#') {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        // 1차: 정확한 ID 탐색
+        let targetEl = document.querySelector(href);
+
+        // 2차: 기존에 다른 ID(#about, #ranking 등)로 작성되어 있을 경우 후보 ID 또는 섹션 순서로 자동 탐색
+        if (!targetEl && sectionFallbackMap[href]) {
+          const config = sectionFallbackMap[href];
+          for (const altId of config.ids) {
+            const found = document.getElementById(altId);
+            if (found) {
+              targetEl = found;
+              break;
+            }
+          }
+          if (!targetEl) {
+            const allSections = document.querySelectorAll('section');
+            if (allSections[config.index]) {
+              targetEl = allSections[config.index];
+            }
+          }
+        }
+
+        if (targetEl) {
+          e.preventDefault();
+          const header = document.getElementById('main-header');
+          const headerHeight = header ? header.offsetHeight : 72;
+          const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight;
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+          });
+        }
+      });
+
+      // Lucide 아이콘 초기화
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    })();
+  </script>
+
+  <!-- 파트너십 & 샘플 신청 모달창 -->
+  <div id="apply-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-md rounded-3xl bg-white text-brand-navy p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeModal()" aria-label="닫기" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modal-form-view">
+        <span class="inline-block px-3 py-1 rounded-full bg-purple-50 text-brand-purple text-xs font-extrabold mb-3">
+          WOODLE PARTNERS
+        </span>
+        <h3 class="text-xl sm:text-2xl font-extrabold mb-1.5">파트너십 & 샘플 신청</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mb-6">
+          정보를 남겨주시면 담당 매니저가 확인 후 빠르게 연락드립니다.
+        </p>
+
+        <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+          <div>
+            <label for="seller-name" class="block text-xs font-extrabold mb-1.5">성함 (또는 활동명) *</label>
+            <input type="text" id="seller-name" required placeholder="예: 김우들 / 우들맘" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-purple" />
+          </div>
+          <div>
+            <label for="insta-id" class="block text-xs font-extrabold mb-1.5">인스타그램 아이디 *</label>
+            <input type="text" id="insta-id" required placeholder="@woodle_official" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-purple" />
+          </div>
+          <div>
+            <label for="seller-phone" class="block text-xs font-extrabold mb-1.5">연락처 *</label>
+            <input type="tel" id="seller-phone" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-purple" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-purple hover:bg-brand-purpleHover text-white font-extrabold text-sm sm:text-base transition-all cursor-pointer">
+            신청 완료하기
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="hidden text-center py-6">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-brand-mint flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-xl font-extrabold mb-2">신청이 접수되었습니다!</h3>
+        <p class="text-sm text-slate-600 mb-6">담당 매니저가 확인 후 빠르게 안내드리겠습니다.</p>
+        <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-brand-navy text-white font-bold text-sm cursor-pointer">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // 스크롤 시 헤더 배경 투명도 자연스럽게 전환
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('bg-slate-950/85', 'backdrop-blur-md', 'shadow-lg');
+        header.classList.remove('bg-black/25', 'backdrop-blur-sm');
+      } else {
+        header.classList.remove('bg-slate-950/85', 'backdrop-blur-md', 'shadow-lg');
+        header.classList.add('bg-black/25', 'backdrop-blur-sm');
+      }
+    });
+
+    const modal = document.getElementById('apply-modal');
+    const formView = document.getElementById('modal-form-view');
+    const successView = document.getElementById('modal-success-view');
+
+    function openModal() {
+      formView.classList.remove('hidden');
+      successView.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      formView.classList.add('hidden');
+      successView.classList.remove('hidden');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
+
+<!-- ===================================================================== -->
+  <!-- [2번 단락] Business 영역 (3단 입체 누끼 오브제 카드 그리드 전체) -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative py-24 sm:py-32 bg-gradient-to-br from-[#F7F8FA] via-[#FFFFFF] to-[#F1F3F6] text-[#111827] overflow-hidden">
+    
+    <!-- 은은한 대각선 광택 레이어 -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-1/4 right-1/4 w-[600px] h-[1200px] -rotate-12 bg-gradient-to-r from-transparent via-slate-200/35 to-transparent"></div>
+      <div class="absolute top-0 -right-24 w-[500px] h-[1200px] -rotate-12 bg-gradient-to-r from-transparent via-slate-200/25 to-transparent"></div>
+    </div>
+
+    <!-- 좌측 세로 도트 인디케이터 -->
+    <div class="hidden xl:flex flex-col items-center gap-3.5 absolute left-10 2xl:left-16 top-1/2 -translate-y-1/2 z-10">
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-purple ring-4 ring-brand-purple/15"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
+      
+      <!-- 상단 헤더 영역 -->
+      <div class="flex flex-col md:flex-row md:items-end gap-3 md:gap-7 mb-16 sm:mb-20">
+        <div>
+          <p class="text-xs sm:text-[13px] font-semibold text-slate-600 tracking-tight mb-1.5">
+            Kids &amp; Mom Lifestyle Commerce Partner
+          </p>
+          <h2 class="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-none">
+            Business
+          </h2>
+        </div>
+
+        <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.65] md:pb-0.5 max-w-lg">
+          주식회사 우들은 오프라인 공식 대리점 공급부터 주요 온라인 마켓 직영 유통,<br class="hidden sm:inline" />
+          인플루언서 공동구매까지 다각화된 유통 네트워크를 운영합니다.
+        </p>
+      </div>
+
+      <!-- 중앙 3열 화이트 카드 그리드 (3개 카드 모두 원형 제거 + 입체 누끼 오버행 통일) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-y-32 md:gap-y-0 md:gap-x-7 pb-24">
+        
+        <!-- 카드 1: 공식 대리점 납품 -->
+        <div class="group relative bg-white rounded-[28px] pt-16 pb-32 px-7 text-center shadow-[0_20px_50px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_60px_rgba(124,58,237,0.12)] border border-slate-100/80 transition-all duration-300">
+          <h3 class="text-xl sm:text-[22px] font-extrabold text-[#0F172A] tracking-tight mb-2.5 group-hover:text-brand-purple transition-colors">
+            공식 대리점 납품
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.6]">
+            통신사 및 오프라인 공식 대리점<br />
+            우들 키즈워치폰 안정적 물량 공급
+          </p>
+
+          <!-- 트럭 3D 누끼 입체 배치 (더 아래로 내리고 안착되도록 조정) -->
+          <div class="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-20 w-[190px] sm:w-[210px] z-20 group-hover:scale-105 group-hover:-translate-y-1 transition-all duration-300">
+            <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-3.5 bg-slate-900/12 blur-md rounded-full"></div>
+            <img 
+              src="truck_cutout.png" 
+              alt="우들 공식 대리점 배송 트럭" 
+              class="relative w-full h-auto object-contain drop-shadow-[0_12px_16px_rgba(15,23,42,0.14)]"
+            />
+          </div>
+        </div>
+
+        <!-- 카드 2: 온라인 판매 -->
+        <div class="group relative bg-white rounded-[28px] pt-16 pb-32 px-7 text-center shadow-[0_20px_50px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_60px_rgba(124,58,237,0.12)] border border-slate-100/80 transition-all duration-300">
+          <h3 class="text-xl sm:text-[22px] font-extrabold text-[#0F172A] tracking-tight mb-2.5 group-hover:text-brand-purple transition-colors">
+            온라인 판매
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.6]">
+            스마트스토어·톡스토어·쿠팡 등<br />
+            주요 이커머스 채널 직영 및 입점 유통
+          </p>
+
+          <!-- 스마트폰 & 무지 택배 상자 3D 누끼 입체 배치 -->
+          <div class="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-20 w-[180px] sm:w-[198px] z-20 group-hover:scale-105 group-hover:-translate-y-1.5 transition-all duration-300">
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-30 h-3.5 bg-slate-900/12 blur-md rounded-full"></div>
+            <img 
+              src="online_sales_cutout.png" 
+              alt="온라인 쇼핑몰 배송 3D 오브제" 
+              class="relative w-full h-auto object-contain drop-shadow-[0_16px_22px_rgba(15,23,42,0.16)]"
+            />
+          </div>
+        </div>
+
+        <!-- 카드 3: 공동구매 -->
+        <div class="group relative bg-white rounded-[28px] pt-16 pb-32 px-7 text-center shadow-[0_20px_50px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_60px_rgba(124,58,237,0.12)] border border-slate-100/80 transition-all duration-300">
+          <h3 class="text-xl sm:text-[22px] font-extrabold text-[#0F172A] tracking-tight mb-2.5 group-hover:text-brand-purple transition-colors">
+            공동구매
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.6]">
+            검증된 키즈·맘 인플루언서 매칭 및<br />
+            전담 CS·빠른 정산 원스톱 벤더 운영
+          </p>
+
+          <!-- 인스타 하트·알림 버블 3D 누끼 입체 배치 -->
+          <div class="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-16 w-[175px] sm:w-[190px] z-20 group-hover:scale-105 group-hover:-translate-y-1.5 transition-all duration-300">
+            <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-3.5 bg-rose-500/15 blur-md rounded-full"></div>
+            <img 
+              src="group_buy_hearts.png" 
+              alt="인스타그램 하트 및 반응 알림 오브제" 
+              class="relative w-full h-auto object-contain drop-shadow-[0_14px_20px_rgba(244,63,94,0.2)]"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- ===================================================================== -->
+  <!-- [3번 단락] Products 영역 (3단 입체 제품 카드 그리드 전체) -->
+  <!-- ===================================================================== -->
+  <section id="products" class="relative py-24 sm:py-32 bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#F1F5F9] text-[#111827] overflow-hidden border-t border-slate-100">
+    
+    <!-- 은은한 대각선 광택 레이어 -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-1/4 left-1/4 w-[600px] h-[1200px] rotate-12 bg-gradient-to-r from-transparent via-slate-200/30 to-transparent"></div>
+      <div class="absolute bottom-0 -left-24 w-[500px] h-[1200px] rotate-12 bg-gradient-to-r from-transparent via-slate-200/20 to-transparent"></div>
+    </div>
+
+    <!-- 좌측 세로 도트 인디케이터 (3번째 활성화 상태) -->
+    <div class="hidden xl:flex flex-col items-center gap-3.5 absolute left-10 2xl:left-16 top-1/2 -translate-y-1/2 z-10">
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-purple ring-4 ring-brand-purple/15"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
+      
+      <!-- 상단 헤더 영역 -->
+      <div class="flex flex-col md:flex-row md:items-end gap-3 md:gap-7 mb-16 sm:mb-20">
+        <div>
+          <p class="text-xs sm:text-[13px] font-semibold text-slate-600 tracking-tight mb-1.5">
+            Global Kids Smartwatch &amp; Lifestyle Sourcing
+          </p>
+          <h2 class="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-none">
+            Products
+          </h2>
+        </div>
+
+        <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.65] md:pb-0.5 max-w-lg">
+          자체 개발 베스트셀러 키즈워치폰 시리즈부터 육아 인플루언서들이<br class="hidden sm:inline" />
+          가장 신뢰하는 엄선된 키즈·라이프스타일 소싱 라인업을 선보입니다.
+        </p>
+      </div>
+
+      <!-- 중앙 3열 화이트 카드 그리드 (배지 제거, 하단 그림자 제거, 크기 확대) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-y-32 md:gap-y-0 md:gap-x-7 pb-24">
+        
+        <!-- 카드 1: 우들 키즈워치폰 루키 -->
+        <div class="group relative bg-white rounded-[28px] pt-16 pb-32 px-7 text-center border border-slate-100/80 transition-all duration-300">
+          <h3 class="text-xl sm:text-[21px] font-extrabold text-[#0F172A] tracking-tight mb-2 group-hover:text-brand-purple transition-colors">
+            우들 키즈워치폰 루키
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.6]">
+            언제나 안심, 우리 아이 첫 스마트워치<br />
+            실시간 위치 확인 및 안심 통화 기능 탑재
+          </p>
+
+          <!-- 3색 키즈워치폰 입체 배치 -->
+          <div class="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-20 w-[190px] sm:w-[210px] z-20 group-hover:scale-105 group-hover:-translate-y-1.5 transition-all duration-300">
+            <img 
+              src="9e8144-2-new_version.png" 
+              alt="우들 키즈워치폰 루키 3종" 
+              class="relative w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+
+        <!-- 카드 2: 우들 키즈워치폰 에이스 (확대된 티저 시계) -->
+        <div class="group relative bg-white rounded-[28px] pt-16 pb-32 px-7 text-center border border-slate-100/80 transition-all duration-300">
+          <h3 class="text-xl sm:text-[21px] font-extrabold text-[#0F172A] tracking-tight mb-2 group-hover:text-brand-purple transition-colors">
+            우들 키즈워치폰 에이스
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.6]">
+            2027년 내년 중반기 출시 예정<br />
+            더 강력해진 안심 AI 케어 &amp; 고성능 스펙
+          </p>
+
+          <!-- 확대된 에이스 물음표 티저 스마트워치 입체 배치 -->
+          <div class="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-24 w-[190px] sm:w-[210px] z-20 group-hover:scale-105 group-hover:-translate-y-1.5 transition-all duration-300">
+            <img 
+              src="asset_file_faf368_final_ready.png" 
+              alt="우들 키즈워치폰 에이스 티저" 
+              class="relative w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+
+        <!-- 카드 3: 브랜드 및 제품 소싱 (확대된 육아용품 클러스터) -->
+        <div class="group relative bg-white rounded-[28px] pt-16 pb-32 px-7 text-center border border-slate-100/80 transition-all duration-300">
+          <h3 class="text-xl sm:text-[21px] font-extrabold text-[#0F172A] tracking-tight mb-2 group-hover:text-brand-purple transition-colors">
+            브랜드 및 제품 소싱
+          </h3>
+          <p class="text-xs sm:text-[13px] text-slate-500 font-medium leading-[1.6]">
+            엄선된 키즈·육아·리빙 라이프스타일<br />
+            트렌디한 인기 브랜드 독점 및 기획 소싱
+          </p>
+
+          <!-- 대폭 확대된 육아용품 클러스터 입체 배치 -->
+          <div class="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-24 w-[210px] sm:w-[230px] z-20 group-hover:scale-105 group-hover:-translate-y-1.5 transition-all duration-300">
+            <img 
+              src="REFC6BB003.png" 
+              alt="브랜드 및 육아용품 소싱" 
+              class="relative w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- ===================================================================== -->
+  <!-- [4번 단락] 온라인 판매 실적 현황 (반짝이 4각 별 & 빛망울 일러스트 배경 데코 추가) -->
+  <!-- ===================================================================== -->
+  <section id="online-performance" class="relative bg-white pb-1 sm:pb-1 overflow-hidden">
+    
+    <!-- 상단 퍼플 배경 블록 (하단 둥근 모서리 처리로 스마트폰 하단이 화이트 영역으로 돌출) -->
+    <div class="relative bg-gradient-to-b from-[#7C3AED] via-[#7332E5] to-[#6524D6] rounded-b-[40px] sm:rounded-b-[60px] pt-16 sm:pt-24 pb-64 sm:pb-80 px-5 sm:px-10">
+      
+      <!-- 은은한 배경 글로우 + 첨부 이미지 스타일의 반짝이 4각 별 & 빛망울 일러스트 -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-b-[40px] sm:rounded-b-[60px]">
+        <!-- 배경 은은한 빛 번짐 -->
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-10 w-[520px] sm:w-[680px] h-[340px] sm:h-[420px] rounded-full bg-white/10 blur-2xl"></div>
+        <div class="absolute -left-20 top-1/3 w-72 h-72 rounded-full bg-purple-400/20 blur-3xl"></div>
+        <div class="absolute -right-20 top-1/4 w-80 h-80 rounded-full bg-indigo-900/25 blur-3xl"></div>
+
+        <!-- SVG 그라데이션 정의 (첨부 이미지의 입체 골드 & 연보라 반짝이 질감 재현) -->
+        <svg class="w-0 h-0 absolute" aria-hidden="true">
+          <defs>
+            <linearGradient id="sparkleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="50%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#D97706" />
+            </linearGradient>
+            <linearGradient id="sparkleLavender" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F5F3FF" />
+              <stop offset="55%" stop-color="#C4B5FD" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- [좌측 상단 영역] 연보라 반짝이 4각 별 + 작은 도트 -->
+        <svg class="hidden sm:block absolute left-[10%] lg:left-[15%] top-[24%] w-7 h-7 opacity-80 drop-shadow-[0_0_8px_rgba(196,181,253,0.5)]" viewBox="0 0 24 24">
+          <path fill="url(#sparkleLavender)" d="M12 1C12.7 7.8 16.2 11.3 23 12C16.2 12.7 12.7 16.2 12 23C11.3 16.2 7.8 12.7 1 12C7.8 11.3 11.3 7.8 12 1Z" />
+        </svg>
+        <span class="hidden sm:block absolute left-[8%] lg:left-[12.5%] top-[21%] w-2 h-2 rounded-full bg-purple-200/45"></span>
+
+        <!-- [우측 상단 영역] 입체 골드 4각 별 쌍 + 빛망울 도트 (첨부 이미지 우측 상단 포인트) -->
+        <svg class="hidden sm:block absolute right-[11%] lg:right-[16%] top-[27%] w-9 h-9 opacity-90 drop-shadow-[0_0_12px_rgba(251,191,36,0.45)]" viewBox="0 0 24 24">
+          <path fill="url(#sparkleGold)" d="M12 1C12.7 7.8 16.2 11.3 23 12C16.2 12.7 12.7 16.2 12 23C11.3 16.2 7.8 12.7 1 12C7.8 11.3 11.3 7.8 12 1Z" />
+        </svg>
+        <svg class="hidden sm:block absolute right-[8.5%] lg:right-[13.5%] top-[23.5%] w-5 h-5 opacity-85 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]" viewBox="0 0 24 24">
+          <path fill="url(#sparkleGold)" d="M12 1C12.7 7.8 16.2 11.3 23 12C16.2 12.7 12.7 16.2 12 23C11.3 16.2 7.8 12.7 1 12C7.8 11.3 11.3 7.8 12 1Z" />
+        </svg>
+        <span class="hidden sm:block absolute right-[7.5%] lg:right-[12%] top-[30%] w-2 h-2 rounded-full bg-purple-200/40"></span>
+
+        <!-- [좌측 하단 퍼플 영역] 골드 4각 별 + 보조 작은 별 + 도트 (첨부 이미지 좌측 하단 포인트) -->
+        <svg class="hidden md:block absolute left-[9%] lg:left-[14%] bottom-[22%] w-8 h-8 opacity-85 drop-shadow-[0_0_10px_rgba(251,191,36,0.4)]" viewBox="0 0 24 24">
+          <path fill="url(#sparkleGold)" d="M12 1C12.7 7.8 16.2 11.3 23 12C16.2 12.7 12.7 16.2 12 23C11.3 16.2 7.8 12.7 1 12C7.8 11.3 11.3 7.8 12 1Z" />
+        </svg>
+        <svg class="hidden md:block absolute left-[12.5%] lg:left-[17.5%] bottom-[18%] w-4 h-4 opacity-75" viewBox="0 0 24 24">
+          <path fill="url(#sparkleGold)" d="M12 1C12.7 7.8 16.2 11.3 23 12C16.2 12.7 12.7 16.2 12 23C11.3 16.2 7.8 12.7 1 12C7.8 11.3 11.3 7.8 12 1Z" />
+        </svg>
+        <span class="hidden md:block absolute left-[7.5%] lg:left-[11.5%] bottom-[16%] w-2.5 h-2.5 rounded-full bg-purple-200/35"></span>
+
+        <!-- [우측 하단 퍼플 영역] 은은한 연보라 빛망울 도트 -->
+        <span class="hidden md:block absolute right-[13%] lg:right-[18%] bottom-[24%] w-2.5 h-2.5 rounded-full bg-purple-200/40"></span>
+        <span class="hidden md:block absolute right-[10%] lg:right-[15%] bottom-[17%] w-2 h-2 rounded-full bg-purple-200/30"></span>
+      </div>
+
+    <!-- 상단 타이틀 영역 (KBL점프체 적용) -->
+    <div class="relative z-10 max-w-3xl mx-auto px-4 text-center pointer-events-none">
+      <h2 class="font-kbl-jump text-2xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-snug">
+        <span class="block">공동구매 주력 상품</span>
+        <span class="block mt-1 sm:mt-1.5 text-amber-300">우들 키즈워치폰</span>
+      </h2>
+    </div>
+
+</h2>
+        <p class="mt-3 sm:mt-5 mx-auto text-center text-base sm:text-xl lg:text-[22px] font-medium text-white/95 tracking-tight">
+          네이버/쿠팡 등 광고 구좌를 제외한 <strong class="text-white font-extrabold underline decoration-amber-300 decoration-2 underline-offset-4">실제 인기순·판매량 1위</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- 중앙 스마트폰 2대 나란히 배치 + 각 스마트폰 상단 베젤 바로 위 밀착 라벨 + 우측 메타 정보 -->
+    <div class="relative z-20 max-w-[1440px] mx-auto px-4 sm:px-8 -mt-60 sm:-mt-[340px]">
+      <div class="relative flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-0">
+
+        <!-- [스마트폰 1] 네이버 쇼핑 1위 -->
+        <div class="flex flex-col items-center shrink-0 select-none group sm:-mr-6 md:-mr-8">
+          <div class="relative w-[300px] sm:w-[340px] md:w-[370px] h-[540px] sm:h-[610px] md:h-[660px] flex items-center justify-center overflow-visible transition-transform duration-300 group-hover:scale-[1.02]">
+            <p class="absolute top-14 sm:top-[68px] md:top-[82px] left-1/2 -translate-x-1/2 z-30 text-white text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap drop-shadow-sm">
+              네이버 판매 1위
+            </p>
+            <img 
+              src="naver_ranking_phone.png" 
+              alt="네이버 쇼핑 키즈워치폰 판매 1위 우들" 
+              class="w-full h-full object-contain drop-shadow-[0_24px_45px_rgba(15,23,42,0.22)]"
+            />
+          </div>
+        </div>
+
+        <!-- [스마트폰 2] 쿠팡 로켓배송 1·2위 -->
+        <div class="flex flex-col items-center shrink-0 select-none group sm:-ml-6 md:-ml-8">
+          <div class="relative w-[300px] sm:w-[340px] md:w-[370px] h-[540px] sm:h-[610px] md:h-[660px] flex items-center justify-center overflow-visible transition-transform duration-300 group-hover:scale-[1.02]">
+            <p class="absolute top-[52px] sm:top-[65px] md:top-[76px] left-1/2 -translate-x-1/2 z-30 text-white text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap drop-shadow-sm">
+              쿠팡 판매 1위
+            </p>
+            <img 
+              src="coupang_ranking_phone.png" 
+              alt="쿠팡 키즈워치폰 판매 1위 2위 우들" 
+              class="w-full h-full object-contain scale-[1.18] drop-shadow-[0_24px_45px_rgba(15,23,42,0.22)]"
+            />
+          </div>
+        </div>
+
+        <!-- 우측 메타 정보 3줄 세로 배치 -->
+        <div class="hidden xl:flex flex-col gap-2 text-left text-[15px] text-white/95 xl:absolute xl:right-6 2xl:right-14 xl:top-[195px] select-none">
+          <div class="flex items-center gap-3">
+            <span class="w-16 font-extrabold text-white shrink-0">주요 채널</span>
+            <span class="text-white/85 font-medium whitespace-nowrap">네이버 쇼핑 · 쿠팡 로켓배송</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-16 font-extrabold text-white shrink-0">검증 지표</span>
+            <span class="text-white/85 font-medium whitespace-nowrap">실구매 리뷰 4,000건+ · 실시간 랭킹 1위</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-16 font-extrabold text-white shrink-0">카테고리</span>
+            <span class="text-white/85 font-medium whitespace-nowrap">키즈워치폰 부문 판매 1위</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 좁은 화면(xl 미만)용 메타 정보 -->
+      <div class="mt-4 flex xl:hidden flex-col items-center gap-2 text-xs text-slate-600">
+        <div class="flex items-center gap-2.5">
+          <span class="font-extrabold text-slate-900">주요 채널</span>
+          <span>네이버 쇼핑 · 쿠팡 로켓배송</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="font-extrabold text-slate-900">검증 지표</span>
+          <span>실구매 리뷰 4,000건+ · 실시간 랭킹 1위</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="font-extrabold text-slate-900">카테고리</span>
+          <span>키즈워치폰 부문 판매 1위</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+<!-- ===================================================================== -->
+  <!-- [5번 단락] 생생한 실제 후기 (4번 단락과의 상단 간격 축소 적용) -->
+  <!-- ===================================================================== -->
+  <style>
+    @font-face {
+      font-family: 'KblJump';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-5@1.0/KBLJump_RTTF.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'KblJump';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-5@1.0/KBLJump_BTTF.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    .font-kbl-jump {
+      font-family: 'KblJump', 'Pretendard', sans-serif;
+    }
+  </style>
+
+  <!-- Matter.js 물리 엔진 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <!-- 외부 화이트 배경 & 좌우 여백 래퍼 (상단 여백 pt-2 sm:pt-4로 축소하여 4번 단락과 간격 밀착) -->
+  <section id="review-pills-section" class="bg-white pt-2 sm:pt-4 pb-12 sm:pb-16 px-4 sm:px-8 lg:px-12 select-none">
+    
+    <!-- 둥근 모서리 보라색 메인 컨테이너 -->
+    <div class="relative max-w-7xl mx-auto rounded-[50px] sm:rounded-[200px] bg-gradient-to-b from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pt-16 sm:pt-20 pb-4 overflow-hidden">
+      
+      <!-- 상단 타이틀 영역 (KBL점프체 적용) -->
+      <div class="relative z-10 max-w-3xl mx-auto px-4 text-center pointer-events-none">
+        <h2 class="font-kbl-jump text-2xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-snug">
+          <span class="block">판매 1위 인증</span>
+          <span class="block mt-1 sm:mt-1.5 text-amber-300">생생한 실제 후기</span>
+        </h2>
+      </div>
+
+      <!-- 실구매 고객 만족도 · 누적 리뷰 · 추천 의사 (흰색 통일, 뒷배경 z-10) -->
+      <div class="relative z-10 max-w-3xl mx-auto px-4 mt-8 sm:mt-10 pointer-events-none">
+        <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/25 text-center">
+          
+          <!-- 지표 1: 실구매 고객 만족도 -->
+          <div class="py-3.5 sm:py-1 sm:px-5">
+            <p class="text-xs sm:text-sm font-semibold text-white/85">
+              실구매 고객 만족도
+            </p>
+            <p class="mt-1 text-2xl sm:text-4xl font-black text-white tracking-tight">
+              4.9<span class="text-base sm:text-lg font-bold text-white/85"> / 5.0점</span>
+            </p>
+          </div>
+
+          <!-- 지표 2: 누적 포토·텍스트 리뷰 -->
+          <div class="py-3.5 sm:py-1 sm:px-5">
+            <p class="text-xs sm:text-sm font-semibold text-white/85">
+              누적 포토·텍스트 리뷰
+            </p>
+            <p class="mt-1 text-2xl sm:text-4xl font-black text-white tracking-tight">
+              4,000<span class="text-base sm:text-lg font-bold text-white/90">건 돌파</span>
+            </p>
+          </div>
+
+          <!-- 지표 3: 지인·맘카페 추천 의사 -->
+          <div class="py-3.5 sm:py-1 sm:px-5">
+            <p class="text-xs sm:text-sm font-semibold text-white/85">
+              지인·맘카페 추천 의사
+            </p>
+            <p class="mt-1 text-2xl sm:text-4xl font-black text-white tracking-tight">
+              98.4<span class="text-base sm:text-lg font-bold text-white/90">%</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- [앞 레이어 z-20] 실제 물리 법칙으로 떨어져 부딪히며 쌓이는 후기 알약 영역 -->
+      <!-- =================================================================== -->
+      <div id="review-physics-stage" class="relative z-20 max-w-5xl mx-auto w-full h-[340px] sm:h-[310px] mt-4">
+        
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          초등 입학 선물로 사줬는데 아이가 손목에서 안 풀어요!
+        </div>
+
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          GPS 위치 추적이 정확해서 학원 갈 때마다 마음이 놓여요!
+        </div>
+
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          가볍고 스트랩이 부드러워서 저학년 아이에게 딱 맞아요!
+        </div>
+
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          유튜브나 게임 걱정 없이 연락만 딱 돼서 너무 만족해요!
+        </div>
+
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          배터리가 오래가서 매일 충전 안 해도 든든하네요!
+        </div>
+
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          모르는 번호 차단 기능이 있어서 스팸 전화 걱정이 없어요!
+        </div>
+
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          영상통화 화질이랑 스피커 음질이 생각보다 훨씬 또렷해요!
+        </div>
+
+        <div class="physics-pill absolute top-0 left-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-grab active:cursor-grabbing opacity-0">
+          요금제 부담도 적고 개통도 간편해서 주변 엄마들께 추천했어요!
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Matter.js 물리 낙하 & 충돌 시뮬레이션 스크립트 -->
+  <script>
+    (function () {
+      const section = document.getElementById('review-pills-section');
+      const stage = document.getElementById('review-physics-stage');
+      if (!section || !stage || typeof Matter === 'undefined') return;
+
+      let started = false;
+
+      function initPhysicsPills() {
+        if (started) return;
+        started = true;
+
+        const { Engine, Runner, Bodies, Composite, Body, Mouse, MouseConstraint, Events } = Matter;
+
+        const engine = Engine.create();
+        engine.gravity.y = 0.68;
+
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        const wallThickness = 120;
+
+        const ground = Bodies.rectangle(
+          width / 2,
+          height + wallThickness / 2 - 16,
+          width + 400,
+          wallThickness,
+          { isStatic: true, friction: 0.85, restitution: 0.25 }
+        );
+        const leftWall = Bodies.rectangle(
+          -wallThickness / 2 + 12,
+          height / 2 - 200,
+          wallThickness,
+          height + 1000,
+          { isStatic: true, friction: 0.5, restitution: 0.3 }
+        );
+        const rightWall = Bodies.rectangle(
+          width + wallThickness / 2 - 12,
+          height / 2 - 200,
+          wallThickness,
+          height + 1000,
+          { isStatic: true, friction: 0.5, restitution: 0.3 }
+        );
+
+        Composite.add(engine.world, [ground, leftWall, rightWall]);
+
+        const mouse = Mouse.create(stage);
+        mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
+        mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+
+        const mouseConstraint = MouseConstraint.create(engine, {
+          mouse: mouse,
+          constraint: {
+            stiffness: 0.15,
+            render: { visible: false }
+          }
+        });
+        Composite.add(engine.world, mouseConstraint);
+
+        const pillElements = Array.from(stage.querySelectorAll('.physics-pill'));
+        const pillBodies = [];
+
+        pillElements.forEach((el, index) => {
+          const rect = el.getBoundingClientRect();
+          const pillW = rect.width;
+          const pillH = rect.height;
+
+          const spreadRatio = [0.28, 0.72, 0.22, 0.52, 0.78, 0.34, 0.66, 0.5][index % 8];
+          const randomJitter = (Math.random() - 0.5) * 60;
+          const minX = pillW / 2 + 20;
+          const maxX = Math.max(minX + 10, width - pillW / 2 - 20);
+          const startX = Math.min(maxX, Math.max(minX, width * spreadRatio + randomJitter));
+          const startY = -60 - (index * 25);
+
+          const body = Bodies.rectangle(startX, startY, pillW, pillH, {
+            chamfer: { radius: pillH / 2 },
+            restitution: 0.32,
+            friction: 0.65,
+            frictionAir: 0.018,
+            density: 0.002
+          });
+
+          Body.setAngle(body, (Math.random() - 0.5) * 0.24);
+          Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.025);
+
+          setTimeout(() => {
+            el.style.opacity = '1';
+            Composite.add(engine.world, body);
+            pillBodies.push({ el, body, pillW, pillH });
+          }, index * 320);
+        });
+
+        Events.on(engine, 'afterUpdate', () => {
+          for (let i = 0; i < pillBodies.length; i++) {
+            const { el, body, pillW, pillH } = pillBodies[i];
+            const x = body.position.x - pillW / 2;
+            const y = body.position.y - pillH / 2;
+            el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${body.angle}rad)`;
+          }
+        });
+
+        const runner = Runner.create();
+        Runner.run(runner, engine);
+
+        window.addEventListener('resize', () => {
+          const newW = stage.clientWidth;
+          const newH = stage.clientHeight;
+          Body.setPosition(ground, { x: newW / 2, y: newH + wallThickness / 2 - 16 });
+          Body.setPosition(rightWall, { x: newW + wallThickness / 2 - 12, y: newH / 2 - 200 });
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              initPhysicsPills();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      observer.observe(section);
+    })();
+  </script>
+
+<!-- ===================================================================== -->
+  <!-- [6번 단락] 우들 키즈워치폰 공동구매 실적 (하트 개수 증가 + 매끄러운 상승·빠른 소멸 유지) -->
+  <!-- ===================================================================== -->
+  <style>
+    @keyframes instaHeartGlide {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 4px, 0) scale(0.45) rotate(0deg);
+      }
+      18% {
+        opacity: 0.92;
+        transform: translate3d(var(--sway-mid, 8px), -24px, 0) scale(1) rotate(var(--rot-mid, 6deg));
+      }
+      55% {
+        opacity: 0.68;
+        transform: translate3d(var(--sway-end, -6px), -68px, 0) scale(0.9) rotate(var(--rot-end, -5deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--sway-final, 4px), -112px, 0) scale(0.75) rotate(var(--rot-final, 4deg));
+      }
+    }
+
+    .insta-heart-particle {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: instaHeartGlide var(--dur, 1.5s) linear forwards;
+    }
+  </style>
+
+  <section id="group-buy-performance" class="relative bg-[#FFFFFF] py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+    
+    <!-- 상단 섹션 타이틀 -->
+    <div class="max-w-4xl mx-auto text-center mb-12 sm:mb-16 select-none">
+      <h2 class="text-2xl sm:text-4xl lg:text-[42px] text-slate-900 tracking-tight leading-snug">
+        <span class="block font-light text-slate-700">셀러들과 함께 만든</span>
+        <span class="block mt-1 font-extrabold text-[#6D28D9]">공동구매 완판 실적</span>
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-500 font-medium">
+        단기 공구 기간 내 폭발적인 판매량을 기록한 우들 키즈워치폰 주요 레퍼런스
+      </p>
+    </div>
+
+    <!-- 외곽 점선 캡슐 프레임 -->
+    <div class="max-w-[1380px] mx-auto rounded-[48px] sm:rounded-[160px] border border-dashed border-purple-200/90 p-5 sm:p-8 lg:p-10">
+      
+      <!-- 6개 세로형 알약 카드 그리드 -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 lg:gap-6">
+        
+        <!-- [카드 1] 2026년 1월 : 9만 팔로워 / 300대 이상 -->
+        <div class="pill-heart-card group relative flex flex-col items-center justify-between text-center rounded-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white px-4 py-12 sm:py-16 min-h-[340px] sm:min-h-[390px] shadow-[0_14px_30px_rgba(139,92,246,0.24)] transition-all duration-300 hover:-translate-y-1.5 select-none">
+          <div class="heart-emitter pointer-events-none absolute top-4 inset-x-0 flex justify-center z-30"></div>
+
+          <div class="flex flex-col items-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              300대 이상
+            </h3>
+          </div>
+
+          <p class="text-xs sm:text-[14px] font-medium text-white/90 leading-relaxed my-4">
+            육아/키즈<br />
+            9만 팔로워
+          </p>
+
+          <div class="text-xs sm:text-sm font-bold text-white tracking-tight">
+            2026년 1월
+          </div>
+        </div>
+
+        <!-- [카드 2] 2026년 2월 : 7만 팔로워 / 400대 이상 -->
+        <div class="pill-heart-card group relative flex flex-col items-center justify-between text-center rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-4 py-12 sm:py-16 min-h-[340px] sm:min-h-[390px] shadow-[0_14px_30px_rgba(124,58,237,0.24)] transition-all duration-300 hover:-translate-y-1.5 select-none">
+          <div class="heart-emitter pointer-events-none absolute top-4 inset-x-0 flex justify-center z-30"></div>
+
+          <div class="flex flex-col items-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              400대 이상
+            </h3>
+          </div>
+
+          <p class="text-xs sm:text-[14px] font-medium text-white/90 leading-relaxed my-4">
+            육아/키즈<br />
+            7만 팔로워
+          </p>
+
+          <div class="text-xs sm:text-sm font-bold text-white tracking-tight">
+            2026년 2월
+          </div>
+        </div>
+
+        <!-- [카드 3] 2026년 2월 : 14만 팔로워 / 1,000대 이상 -->
+        <div class="pill-heart-card group relative flex flex-col items-center justify-between text-center rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white px-4 py-12 sm:py-16 min-h-[340px] sm:min-h-[390px] shadow-[0_14px_30px_rgba(109,40,217,0.26)] transition-all duration-300 hover:-translate-y-1.5 select-none">
+          <div class="heart-emitter pointer-events-none absolute top-4 inset-x-0 flex justify-center z-30"></div>
+
+          <div class="flex flex-col items-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              1,000대 이상
+            </h3>
+          </div>
+
+          <p class="text-xs sm:text-[14px] font-medium text-white/90 leading-relaxed my-4">
+            살림/리빙/육아<br />
+            14만 팔로워
+          </p>
+
+          <div class="text-xs sm:text-sm font-bold text-white tracking-tight">
+            2026년 2월
+          </div>
+        </div>
+
+        <!-- [카드 4] 2026년 4월 : 13만 팔로워 / 500대 이상 -->
+        <div class="pill-heart-card group relative flex flex-col items-center justify-between text-center rounded-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white px-4 py-12 sm:py-16 min-h-[340px] sm:min-h-[390px] shadow-[0_14px_30px_rgba(91,33,182,0.26)] transition-all duration-300 hover:-translate-y-1.5 select-none">
+          <div class="heart-emitter pointer-events-none absolute top-4 inset-x-0 flex justify-center z-30"></div>
+
+          <div class="flex flex-col items-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              500대 이상
+            </h3>
+          </div>
+
+          <p class="text-xs sm:text-[14px] font-medium text-white/90 leading-relaxed my-4">
+            육아/키즈<br />
+            13만 팔로워
+          </p>
+
+          <div class="text-xs sm:text-sm font-bold text-white tracking-tight">
+            2026년 4월
+          </div>
+        </div>
+
+        <!-- [카드 5] 2026년 11월 : 19만 팔로워 / 800대 이상 -->
+        <div class="pill-heart-card group relative flex flex-col items-center justify-between text-center rounded-full bg-[#4C1D95] hover:bg-[#3B0764] text-white px-4 py-12 sm:py-16 min-h-[340px] sm:min-h-[390px] shadow-[0_14px_30px_rgba(76,29,149,0.28)] transition-all duration-300 hover:-translate-y-1.5 select-none">
+          <div class="heart-emitter pointer-events-none absolute top-4 inset-x-0 flex justify-center z-30"></div>
+
+          <div class="flex flex-col items-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              800대 이상
+            </h3>
+          </div>
+
+          <p class="text-xs sm:text-[14px] font-medium text-white/90 leading-relaxed my-4">
+            육아/키즈<br />
+            19만 팔로워
+          </p>
+
+          <div class="text-xs sm:text-sm font-bold text-white tracking-tight">
+            2026년 11월
+          </div>
+        </div>
+
+        <!-- [카드 6] 2026년 12월 : 17만 팔로워 / 400대 이상 -->
+        <div class="pill-heart-card group relative flex flex-col items-center justify-between text-center rounded-full bg-[#9333EA] hover:bg-[#7E22CE] text-white px-4 py-12 sm:py-16 min-h-[340px] sm:min-h-[390px] shadow-[0_14px_30px_rgba(147,51,234,0.24)] transition-all duration-300 hover:-translate-y-1.5 select-none">
+          <div class="heart-emitter pointer-events-none absolute top-4 inset-x-0 flex justify-center z-30"></div>
+
+          <div class="flex flex-col items-center">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              400대 이상
+            </h3>
+          </div>
+
+          <p class="text-xs sm:text-[14px] font-medium text-white/90 leading-relaxed my-4">
+            여행/육아<br />
+            17만 팔로워
+          </p>
+
+          <div class="text-xs sm:text-sm font-bold text-white tracking-tight">
+            2026년 12월
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 풍성하면서도 매끄럽고 금방 사라지는 인스타그램 하트 스크립트 -->
+  <script>
+    (function () {
+      const section = document.getElementById('group-buy-performance');
+      if (!section) return;
+
+      const cards = Array.from(section.querySelectorAll('.pill-heart-card'));
+      const heartColors = ['#F43F5E', '#EC4899', '#FB7185', '#F472B6', '#E879F9'];
+      let isInView = false;
+
+      function spawnHeart(emitter) {
+        if (!emitter || emitter.childElementCount >= 4) return; // 카드당 최대 4개까지 자연스럽게 동시 상승
+
+        const heart = document.createElement('span');
+        heart.className = 'insta-heart-particle';
+
+        const size = Math.floor(Math.random() * 7) + 14; // 14px ~ 20px 크기
+        const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+        const startOffsetX = (Math.random() - 0.5) * 34;
+        const duration = (Math.random() * 0.35 + 1.4).toFixed(2); // 1.40s ~ 1.75s 안에 빠르게 소멸
+
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        heart.style.left = `calc(50% + ${startOffsetX}px)`;
+        heart.style.setProperty('--dur', `${duration}s`);
+        heart.style.setProperty('--sway-mid', `${dir * 9}px`);
+        heart.style.setProperty('--sway-end', `${-dir * 7}px`);
+        heart.style.setProperty('--sway-final', `${dir * 4}px`);
+        heart.style.setProperty('--rot-mid', `${dir * 7}deg`);
+        heart.style.setProperty('--rot-end', `${-dir * 5}deg`);
+        heart.style.setProperty('--rot-final', `${dir * 4}deg`);
+
+        heart.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+
+        emitter.appendChild(heart);
+
+        heart.addEventListener('animationend', () => {
+          heart.remove();
+        });
+      }
+
+      // 0.34초마다 전체 카드 중 2곳에서 번갈아 하트가 피어오르도록 빈도 증가
+      setInterval(() => {
+        if (!isInView || cards.length === 0) return;
+        const firstIdx = Math.floor(Math.random() * cards.length);
+        let secondIdx = Math.floor(Math.random() * cards.length);
+        if (secondIdx === firstIdx) secondIdx = (firstIdx + 2) % cards.length;
+
+        spawnHeart(cards[firstIdx].querySelector('.heart-emitter'));
+        setTimeout(() => {
+          spawnHeart(cards[secondIdx].querySelector('.heart-emitter'));
+        }, 150);
+      }, 340);
+
+      // 마우스 호버 시 4개 연속 부드럽게 상승
+      cards.forEach((card) => {
+        const emitter = card.querySelector('.heart-emitter');
+        card.addEventListener('mouseenter', () => {
+          for (let i = 0; i < 4; i++) {
+            setTimeout(() => spawnHeart(emitter), i * 160);
+          }
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInView = entry.isIntersecting;
+            if (isInView) {
+              cards.forEach((card, idx) => {
+                const emitter = card.querySelector('.heart-emitter');
+                setTimeout(() => spawnHeart(emitter), idx * 140);
+              });
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      observer.observe(section);
+    })();
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- [7번 단락] 공동구매 진행 프로세스 (상단 2줄 타이틀 텍스트 및 굵기 수정) -->
+  <!-- ===================================================================== -->
+  <section id="group-buy-process" class="relative bg-[#EEF2F6] py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+    
+    <!-- 상단 섹션 타이틀 -->
+    <div class="max-w-4xl mx-auto text-center mb-14 sm:mb-20 select-none">
+      <h2 class="text-2xl sm:text-4xl lg:text-[42px] text-slate-900 tracking-tight leading-snug">
+        <span class="block font-light text-slate-700">공동구매</span>
+        <span class="block mt-1 font-extrabold text-[#6D28D9]">진행 프로세스</span>
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-500 font-medium">
+        제품 소싱부터 빠른 정산까지 우들 전담팀이 전 과정을 함께 지원합니다
+      </p>
+    </div>
+
+    <!-- 4단계 가로 원형 프로세스 다이어그램 (좌 → 우 화살표 연결) -->
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-0 select-none">
+        
+        <!-- [STEP 1] 제품 소싱 (순백색 원 + 보라 텍스트) -->
+        <div class="group relative w-[210px] h-[210px] sm:w-[235px] sm:h-[235px] lg:w-[245px] lg:h-[245px] rounded-full bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)] flex flex-col items-center justify-center text-center px-6 transition-transform duration-300 hover:-translate-y-1.5 shrink-0">
+          <span class="text-[11px] sm:text-xs font-bold tracking-widest text-purple-400 uppercase mb-1.5">
+            STEP 01
+          </span>
+          <h3 class="text-lg sm:text-xl lg:text-[22px] font-extrabold text-[#6D28D9] tracking-tight leading-snug">
+            제품 소싱
+          </h3>
+        </div>
+
+        <!-- [연결선 + 우측 화살표 1] -->
+        <div class="flex items-center justify-center py-1 lg:py-0 lg:px-1 shrink-0" aria-hidden="true">
+          <svg class="hidden lg:block w-12 xl:w-16 h-6 text-slate-400/80" viewBox="0 0 64 24" fill="none">
+            <line x1="0" y1="12" x2="54" y2="12" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="62,12 52,7 52,17" fill="currentColor" />
+          </svg>
+          <svg class="block lg:hidden w-6 h-10 text-slate-400/80" viewBox="0 0 24 40" fill="none">
+            <line x1="12" y1="0" x2="12" y2="30" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="12,38 7,28 17,28" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- [STEP 2] 제안 및 샘플 신청 (순백색 원 + 보라 텍스트) -->
+        <div class="group relative w-[210px] h-[210px] sm:w-[235px] sm:h-[235px] lg:w-[245px] lg:h-[245px] rounded-full bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)] flex flex-col items-center justify-center text-center px-6 transition-transform duration-300 hover:-translate-y-1.5 shrink-0">
+          <span class="text-[11px] sm:text-xs font-bold tracking-widest text-purple-400 uppercase mb-1.5">
+            STEP 02
+          </span>
+          <h3 class="text-lg sm:text-xl lg:text-[22px] font-extrabold text-[#6D28D9] tracking-tight leading-snug">
+            제안 및<br class="sm:hidden" /> 샘플 신청
+          </h3>
+        </div>
+
+        <!-- [연결선 + 우측 화살표 2] -->
+        <div class="flex items-center justify-center py-1 lg:py-0 lg:px-1 shrink-0" aria-hidden="true">
+          <svg class="hidden lg:block w-12 xl:w-16 h-6 text-slate-400/80" viewBox="0 0 64 24" fill="none">
+            <line x1="0" y1="12" x2="54" y2="12" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="62,12 52,7 52,17" fill="currentColor" />
+          </svg>
+          <svg class="block lg:hidden w-6 h-10 text-slate-400/80" viewBox="0 0 24 40" fill="none">
+            <line x1="12" y1="0" x2="12" y2="30" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="12,38 7,28 17,28" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- [STEP 3] 전용 링크 발급 및 오픈 (화이트 배경 + 보라 테두리 원) -->
+        <div class="group relative w-[210px] h-[210px] sm:w-[235px] sm:h-[235px] lg:w-[245px] lg:h-[245px] rounded-full bg-white border-2 border-[#7C3AED] shadow-[0_12px_32px_rgba(124,58,237,0.08)] flex flex-col items-center justify-center text-center px-6 transition-transform duration-300 hover:-translate-y-1.5 shrink-0">
+          <span class="text-[11px] sm:text-xs font-bold tracking-widest text-purple-500 uppercase mb-1.5">
+            STEP 03
+          </span>
+          <h3 class="text-lg sm:text-xl lg:text-[22px] font-extrabold text-[#6D28D9] tracking-tight leading-snug">
+            전용 링크 발급<br />및 오픈
+          </h3>
+        </div>
+
+        <!-- [연결선 + 우측 화살표 3] -->
+        <div class="flex items-center justify-center py-1 lg:py-0 lg:px-1 shrink-0" aria-hidden="true">
+          <svg class="hidden lg:block w-12 xl:w-16 h-6 text-slate-400/80" viewBox="0 0 64 24" fill="none">
+            <line x1="0" y1="12" x2="54" y2="12" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="62,12 52,7 52,17" fill="currentColor" />
+          </svg>
+          <svg class="block lg:hidden w-6 h-10 text-slate-400/80" viewBox="0 0 24 40" fill="none">
+            <line x1="12" y1="0" x2="12" y2="30" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="12,38 7,28 17,28" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- [STEP 4] 종료 및 정산 (4번째 원 — 꽉 찬 브랜드 퍼플 그라데이션 & 하단 정산 주기 문구 추가) -->
+        <div class="group relative w-[210px] h-[210px] sm:w-[235px] sm:h-[235px] lg:w-[245px] lg:h-[245px] rounded-full bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#5B21B6] shadow-[0_18px_40px_rgba(109,40,217,0.28)] flex flex-col items-center justify-center text-center px-6 transition-transform duration-300 hover:-translate-y-1.5 shrink-0">
+          <span class="text-[11px] sm:text-xs font-bold tracking-widest text-purple-200 uppercase mb-1.5">
+            STEP 04
+          </span>
+          <h3 class="text-lg sm:text-xl lg:text-[22px] font-extrabold text-white tracking-tight leading-snug">
+            종료 및 정산
+          </h3>
+          <p class="mt-2 text-[11px] sm:text-xs font-medium text-purple-100/90 leading-snug break-keep">
+            모든 고객 구매 확정 후<br />일주일 이내 정산
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+<!-- ===================================================================== -->
+  <!-- [8번 단락] 우들 소속 셀러 베네핏 (소제목 굵기 완화 + 좌측 세로 알약 인디케이터 추가) -->
+  <!-- ===================================================================== -->
+  <style>
+    @keyframes twinkleStar {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.8) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(8deg);
+      }
+    }
+    .animate-twinkle-1 {
+      animation: twinkleStar 2.6s ease-in-out infinite;
+    }
+    .animate-twinkle-2 {
+      animation: twinkleStar 3.2s ease-in-out 0.8s infinite;
+    }
+    .animate-twinkle-3 {
+      animation: twinkleStar 2.9s ease-in-out 1.5s infinite;
+    }
+  </style>
+
+  <section id="seller-benefits" class="relative bg-white py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+    
+    <!-- 상단 섹션 타이틀 -->
+    <div class="max-w-4xl mx-auto text-center mb-14 sm:mb-16 select-none">
+      <h2 class="text-2xl sm:text-4xl lg:text-[42px] text-slate-900 tracking-tight leading-snug">
+        <span class="block font-light text-slate-700">우들 소속 셀러</span>
+        <span class="block mt-1 font-extrabold text-[#6D28D9]">전용 베네핏</span>
+      </h2>
+    </div>
+
+    <!-- [파트 1 소제목] 세로 알약 인디케이터 + 글자 굵기 한 단계 완화(font-bold) -->
+    <div class="max-w-4xl mx-auto mb-5 sm:mb-10 flex items-center gap-3 text-left select-none">
+      <span class="w-1.5 h-6 sm:h-7 rounded-full bg-gradient-to-b from-[#7C3AED] to-[#5B21B6] shrink-0" aria-hidden="true"></span>
+      <h3 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 tracking-tight leading-snug">
+        <span class="text-[#6D28D9]">우들 키즈워치폰 루키</span> 공동구매 시 적용
+      </h3>
+    </div>
+
+    <!-- 좌우 2단 대조 비교 컨테이너 -->
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 items-stretch gap-4 md:gap-0 select-none">
+      
+      <!-- [좌측 카드 래퍼] 보라 박스 + 바깥 주위 반짝이는 일러스트 -->
+      <div class="relative z-20 flex flex-col md:-mr-3">
+        
+        <!-- ✨ 박스 바깥 좌측 상단 반짝이 일러스트 -->
+        <div class="pointer-events-none absolute -top-5 -left-3 sm:-top-6 sm:-left-6 z-30 flex items-start gap-1">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-amber-400 animate-twinkle-1 drop-shadow-[0_0_8px_rgba(251,191,36,0.55)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#8B5CF6] animate-twinkle-2 mt-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+        </div>
+
+        <!-- ✨ 박스 바깥 좌측 중단 반짝이 일러스트 -->
+        <div class="pointer-events-none hidden sm:block absolute top-1/2 -left-7 -translate-y-1/2 z-30">
+          <svg class="w-6 h-6 text-[#A855F7] animate-twinkle-3 drop-shadow-[0_0_6px_rgba(168,85,247,0.45)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+        </div>
+
+        <!-- ✨ 박스 바깥 좌측 하단 반짝이 일러스트 -->
+        <div class="pointer-events-none absolute -bottom-4 -left-2 sm:-bottom-5 sm:-left-5 z-30 flex items-end gap-1.5">
+          <svg class="w-5 h-5 text-[#7C3AED] animate-twinkle-2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-amber-400 animate-twinkle-1 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] mb-2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+        </div>
+
+        <!-- ✨ 박스 바깥 우측 상단 모서리 반짝이 일러스트 -->
+        <div class="pointer-events-none absolute -top-4 right-4 sm:-top-5 sm:right-5 z-30">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-amber-300 animate-twinkle-3 drop-shadow-[0_0_8px_rgba(252,211,77,0.6)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+        </div>
+
+        <!-- [좌측 카드 본체] 우들 소속 셀러 -->
+        <div class="relative flex-1 flex flex-col justify-between overflow-hidden rounded-[32px] sm:rounded-[36px] bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#4C1D95] px-7 sm:px-10 py-11 sm:py-13 text-white shadow-[0_24px_55px_rgba(109,40,217,0.3)]">
+          
+          <div class="pointer-events-none absolute -left-12 -top-12 w-52 h-52 rounded-full bg-purple-300/15 blur-2xl"></div>
+          <svg class="pointer-events-none absolute top-7 right-7 w-5 h-5 text-white/40 animate-twinkle-1" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+          <svg class="pointer-events-none absolute bottom-6 right-8 w-4 h-4 text-amber-200/45 animate-twinkle-2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+          </svg>
+
+          <!-- 카드 헤더 -->
+          <div class="relative pb-6 border-b border-white/15 text-center md:text-left">
+            <h4 class="text-2xl sm:text-[26px] font-extrabold text-white tracking-tight leading-snug">
+              우들 소속 셀러
+            </h4>
+          </div>
+
+          <!-- 비교 리스트 3줄 -->
+          <ul class="relative divide-y divide-white/15 my-2">
+            
+            <!-- 항목 1: 소속 셀러 우대 수수료 -->
+            <li class="flex items-start gap-4 py-6">
+              <span class="mt-0.5 w-7 h-7 rounded-full bg-[#A855F7] text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                  소속 셀러 수수료 <span class="text-amber-300">8–10%</span>
+                </p>
+                <p class="mt-1 text-xs sm:text-sm font-semibold text-purple-100/90">
+                  대당 최대 마진 <strong class="text-white font-extrabold underline decoration-amber-300 decoration-2 underline-offset-4">13,441원</strong> (기본 대비 약 1.66배 수익)
+                </p>
+              </div>
+            </li>
+
+            <!-- 항목 2: 제품 무상 지원 -->
+            <li class="flex items-start gap-4 py-6">
+              <span class="mt-0.5 w-7 h-7 rounded-full bg-[#A855F7] text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                  제품 <span class="text-amber-300">무상 지원</span>
+                </p>
+                <p class="mt-1 text-xs sm:text-sm font-semibold text-purple-100/90">
+                  반납 절차 없이 실제 사용하며 진정성 있는 콘텐츠 제작
+                </p>
+              </div>
+            </li>
+
+            <!-- 항목 3: 소속 공구 우선권 -->
+            <li class="flex items-start gap-4 py-6">
+              <span class="mt-0.5 w-7 h-7 rounded-full bg-[#A855F7] text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                  소속 <span class="text-amber-300">공구 우선권</span> 부여
+                </p>
+                <p class="mt-1 text-xs sm:text-sm font-semibold text-purple-100/90">
+                  신학기·명절 등 성수기 희망 오픈 일정 최우선 배정
+                </p>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+
+      <!-- [우측 카드] 비소속 일반 셀러 -->
+      <div class="relative z-10 flex flex-col justify-between rounded-[32px] md:rounded-l-none md:rounded-r-[36px] bg-[#E5E7EB]/85 px-7 sm:pl-12 sm:pr-9 py-10 sm:py-12 md:my-3 text-slate-600">
+        
+        <div class="pb-6 border-b border-slate-300/80 text-center md:text-left">
+          <h4 class="text-2xl sm:text-[26px] font-extrabold text-slate-700 tracking-tight leading-snug">
+            비소속 셀러
+          </h4>
+        </div>
+
+        <ul class="divide-y divide-slate-300/80 my-2">
+          
+          <li class="flex items-start gap-4 py-6">
+            <span class="mt-0.5 w-7 h-7 rounded-full bg-slate-400/70 text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-base sm:text-lg font-bold text-slate-700 leading-snug">
+                기본 수수료 3–6%
+              </p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-slate-500">
+                대당 최대 마진 8,065원
+              </p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-4 py-6">
+            <span class="mt-0.5 w-7 h-7 rounded-full bg-slate-400/70 text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-base sm:text-lg font-bold text-slate-700 leading-snug">
+                샘플 촬영 후 반납
+              </p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-slate-500">
+                공구 종료 후 제품 회수 진행
+              </p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-4 py-6">
+            <span class="mt-0.5 w-7 h-7 rounded-full bg-slate-400/70 text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-base sm:text-lg font-bold text-slate-700 leading-snug">
+                소속 셀러 일정 픽스 후 진행
+              </p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-slate-500">
+                잔여 오픈 일정에 한해 후순위 배정
+              </p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- [파트 2] 외부 소싱 상품 공동구매 시 적용 -->
+    <div class="max-w-4xl mx-auto mt-16 sm:mt-20 select-none">
+      
+      <!-- [파트 2 소제목] 세로 알약 인디케이터 + 글자 굵기 한 단계 완화(font-bold) -->
+      <div class="mb-5 sm:mb-6 flex items-center gap-3 text-left">
+        <span class="w-1.5 h-6 sm:h-7 rounded-full bg-gradient-to-b from-[#7C3AED] to-[#5B21B6] shrink-0" aria-hidden="true"></span>
+        <h3 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 tracking-tight leading-snug">
+          <span class="text-[#6D28D9]">외부 소싱 상품</span> 공동구매 시 적용
+        </h3>
+      </div>
+
+      <!-- 외부 소싱 상품 정산율 보장 강조 카드 -->
+      <div class="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-r from-[#F5F3FF] via-purple-50 to-[#F5F3FF] px-6 sm:px-10 py-8 sm:py-9 text-center">
+        
+        <div class="pointer-events-none absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-purple-300/20 blur-2xl"></div>
+        <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-purple-300/20 blur-2xl"></div>
+
+        <div class="relative flex flex-col items-center justify-center gap-3">
+          <h4 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug break-keep">
+            벤더 마진을 최소화하여 <span class="text-[#6D28D9] underline decoration-purple-300 decoration-4 underline-offset-4">업계 최고 수준의 정산율</span> 보장
+          </h4>
+
+          <p class="text-xs sm:text-sm font-semibold text-slate-600 leading-relaxed break-keep max-w-2xl">
+            자사 제품 외 우들이 발굴·검증한 다양한 브랜드의 외부 소싱 상품 공구 진행 시에도<br class="hidden sm:inline" />
+            불필요한 중간 유통 마진을 덜어내어 소속 셀러님께 가장 유리한 정산 조건을 제공합니다.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+<!-- ===================================================================== -->
+  <!-- [9번 단락] 소속 계약 의무 사항 & 계약 주요 조건 안내 -->
+  <!-- ===================================================================== -->
+  <section id="contract-obligations" class="relative bg-[#F5F7FA] py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+    
+    <!-- 상단 섹션 타이틀 -->
+    <div class="max-w-4xl mx-auto text-center mb-14 sm:mb-20 select-none">
+      <h2 class="text-2xl sm:text-4xl lg:text-[42px] text-slate-900 tracking-tight leading-snug">
+        <span class="block font-light text-slate-700">소속 계약</span>
+        <span class="block mt-1 font-extrabold text-[#6D28D9]">의무 사항 및 조건</span>
+      </h2>
+    </div>
+
+    <!-- [파트 1] 4열 원형 아이콘 + 소속 계약 의무 사항 (그림자 제거) -->
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-8 lg:gap-7 select-none">
+      
+      <!-- [의무 1] 콘텐츠 제작·업로드 -->
+      <div class="group flex flex-col items-center text-center px-3">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#8B5CF6] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:-translate-y-1.5">
+          <svg class="w-12 h-12 sm:w-13 sm:h-13 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mb-2.5">
+          콘텐츠 제작·업로드
+        </h3>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 leading-relaxed break-keep">
+          공구 일정에 맞춰 사전 협의된<br />
+          피드·릴스 등 홍보 콘텐츠를 업로드합니다.
+        </p>
+      </div>
+
+      <!-- [의무 2] 가격·영업비밀 보호 -->
+      <div class="group flex flex-col items-center text-center px-3">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#7C3AED] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:-translate-y-1.5">
+          <svg class="w-12 h-12 sm:w-13 sm:h-13 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mb-2.5">
+          가격·영업비밀 보호
+        </h3>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 leading-relaxed break-keep">
+          공구가 정책 및 수수료율 등<br />
+          계약상 주요 영업 정보를<br />
+          외부에 공개하지 않습니다.
+        </p>
+      </div>
+
+      <!-- [의무 3] 일정 준수 -->
+      <div class="group flex flex-col items-center text-center px-3">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#6D28D9] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:-translate-y-1.5">
+          <svg class="w-12 h-12 sm:w-13 sm:h-13 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mb-2.5">
+          일정 준수
+        </h3>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 leading-relaxed break-keep">
+          확정된 공구 오픈·마감 일정과<br />
+          사전 안내 프로모션 스케줄을 준수합니다.
+        </p>
+      </div>
+
+      <!-- [의무 4] 동일 품목 광고 활동 불가 -->
+      <div class="group flex flex-col items-center text-center px-3">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#5B21B6] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:-translate-y-1.5">
+          <svg class="w-12 h-12 sm:w-13 sm:h-13 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+          </svg>
+        </div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mb-2.5">
+          동일 품목 광고 활동 불가
+        </h3>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 leading-relaxed break-keep">
+          계약 기간 동안 타사 키즈워치폰 등<br />
+          동일 품목의 공구 및 광고 활동을 제한합니다.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- [파트 2] 부담 없는 소속 계약 주요 조건 4가지 (큰 글씨 보라색 적용) -->
+    <!-- =================================================================== -->
+    <div class="max-w-6xl mx-auto mt-16 sm:mt-20 pt-14 sm:pt-16 border-t border-slate-200/90 select-none">
+
+      <!-- 4열 계약 조건 요약 카드 그리드 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        
+        <!-- 조건 1: 계약 기간 및 갱신 -->
+        <div class="rounded-[24px] bg-[#EAECEF] border border-slate-200/90 p-6 sm:p-7 hover:border-purple-300 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-400">01</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-extrabold text-[#6D28D9] tracking-tight mb-2">
+            1년 단위 계약 및 갱신
+          </h4>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed break-keep">
+            기본 계약 기간은 <strong class="text-slate-900 font-bold">1년</strong>이며, 상호 합의 시 1년 단위로 간편하게 연장됩니다.
+          </p>
+        </div>
+
+        <!-- 조건 2: 비독점 개인 활동 보장 -->
+        <div class="rounded-[24px] bg-[#EAECEF] border border-slate-200/90 p-6 sm:p-7 hover:border-purple-300 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-400">02</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-extrabold text-[#6D28D9] tracking-tight mb-2">
+            비독점 계약 - 외부 활동 자유
+          </h4>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed break-keep">
+            전속 계약이 아니므로 동일 품목 외<br />
+            <strong class="text-slate-900 font-bold">모든 개인 협찬·타사 광고 활동</strong>에<br />
+            제약이 없습니다.
+          </p>
+        </div>
+
+        <!-- 조건 3: 빠른 정산 주기 -->
+        <div class="rounded-[24px] bg-[#EAECEF] border border-slate-200/90 p-6 sm:p-7 hover:border-purple-300 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-400">03</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-extrabold text-[#6D28D9] tracking-tight mb-2">
+            구매 확정 후 7일 이내 정산
+          </h4>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed break-keep">
+            실결제 구매 확정일 기준 <strong class="text-slate-900 font-bold">일주일(7일) 이내</strong> 투명한 리포트와 함께 정산됩니다.
+          </p>
+        </div>
+
+        <!-- 조건 4: 소싱 제품 공동구매 활동 -->
+        <div class="rounded-[24px] bg-[#EAECEF] border border-slate-200/90 p-6 sm:p-7 hover:border-purple-300 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-400">04</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-extrabold text-[#6D28D9] tracking-tight mb-2">
+            추가 공동구매 활동
+          </h4>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed break-keep">
+            계약 기간동안 우들 키즈워치폰 외 소싱 제품 공동구매도 함께 진행합니다.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+<!-- ===================================================================== -->
+  <!-- [10번 단락] 최종 파트너 셀러 모집 CTA 배너 (풀배경 + 2줄 헤드라인 + 2단 버튼) -->
+  <!-- ===================================================================== -->
+  <section id="apply-partner" class="relative min-h-[540px] sm:min-h-[620px] flex items-center justify-center px-4 sm:px-8 pt-24 pb-28 overflow-hidden bg-slate-950 select-none">
+    
+    <!-- 배경 이미지 (브랜드 소싱·라이프스타일 커머스 무드, 자동차 이미지 대체) -->
+    <img 
+      src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=80" 
+      alt="우들 브랜드 큐레이션 및 상품 소싱" 
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+    />
+
+    <!-- 가독성을 위한 다크 그라데이션 오버레이 -->
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/70 to-slate-950/85"></div>
+
+    <!-- 중앙 콘텐츠 영역 -->
+    <div class="relative z-10 max-w-3xl mx-auto text-center text-white">
+      
+      <!-- 2줄 메인 헤드라인 -->
+      <h2 class="text-2xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.28] break-keep">
+        <span class="block text-white">자사 제품부터 검증된 인기 브랜드까지</span>
+        <span class="block mt-1 text-white">셀러님의 수익을 극대화합니다</span>
+      </h2>
+
+      <!-- 2줄 서브 설명 -->
+      <p class="mt-5 sm:mt-6 text-sm sm:text-base lg:text-[17px] font-medium text-slate-200/90 leading-relaxed break-keep">
+        우들은 자사 주력 상품 외 다양한 브랜드와 경쟁력 있는 우수 상품을 직접 소싱하여<br class="hidden sm:inline" />
+        소속 셀러분들께 업계 최고 수준의 최대 마진과 안정적인 수익 구조를 제공합니다.
+      </p>
+
+      <!-- 2단 나란히 배치된 CTA 버튼 (좌측: 보라색 셀러 신청하기 / 우측: 우들 키즈워치폰 판매페이지) -->
+      <div class="mt-9 sm:mt-11 max-w-md sm:max-w-lg mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2.5">
+        
+        <!-- 좌측 보라 버튼: 셀러 신청하기 -->
+        <button 
+          type="button"
+          onclick="document.getElementById('seller-apply-modal').classList.remove('hidden')"
+          class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#6D28D9] hover:to-[#5B21B6] text-white text-sm sm:text-[15px] font-extrabold tracking-tight shadow-[0_12px_30px_rgba(124,58,237,0.4)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+        >
+          셀러 신청하기
+        </button>
+
+        <!-- 우측 반투명 버튼: 우들 키즈워치폰 판매페이지 이동 -->
+        <a 
+          href="https://smartstore.naver.com/woodle2/products/13063050831" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full py-4 px-6 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/40 text-white text-sm sm:text-[15px] font-bold tracking-tight transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center"
+        >
+          우들 키즈워치폰
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- 하단 중앙 화이트 반원형 노치(Notch) & 상단 이동 버튼 (첨부 이미지 디테일 반영) -->
+    <div class="absolute bottom-0 inset-x-0 flex justify-center pointer-events-none">
+      <div class="relative w-full flex items-end justify-center">
+        <!-- 하단 흰색 라인 -->
+        <div class="w-full h-3 bg-white"></div>
+        <!-- 중앙 볼록 반원 -->
+        <button 
+          type="button" 
+          aria-label="맨 위로 이동"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="pointer-events-auto relative -mb-0.5 w-24 h-11 bg-white rounded-t-full flex items-center justify-center text-slate-400 hover:text-[#6D28D9] transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+        <!-- 하단 흰색 라인 -->
+        <div class="w-full h-3 bg-white"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- [간편 셀러 신청 팝업 모달] '셀러 신청하기' 클릭 시 오픈 -->
+  <!-- ===================================================================== -->
+  <div id="seller-apply-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm px-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-white p-7 sm:p-9 shadow-2xl">
+      <button 
+        type="button" 
+        aria-label="닫기"
+        onclick="document.getElementById('seller-apply-modal').classList.add('hidden')"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-[#6D28D9] text-xs font-extrabold mb-2">
+        WOODLE PARTNERS
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+        우들 파트너 셀러 신청
+      </h3>
+      <p class="mt-1.5 text-xs sm:text-sm text-slate-500 font-medium">
+        활동 중인 SNS 채널을 남겨주시면 담당 매니저가 빠르게 안내해 드립니다.
+      </p>
+
+      <form onsubmit="event.preventDefault(); alert('셀러 신청이 접수되었습니다. 담당자 확인 후 연락드리겠습니다.'); document.getElementById('seller-apply-modal').classList.add('hidden');" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">성함 / 활동명 *</label>
+          <input type="text" required placeholder="예: 김우들 / 우들맘" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">연락처 *</label>
+          <input type="tel" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">주력 SNS 채널 링크 (인스타그램/블로그/카페 등) *</label>
+          <input type="text" required placeholder="https://instagram.com/..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">희망 협업 형태</label>
+          <select class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#6D28D9]">
+            <option>소속 파트너 셀러 신청 (우대 수수료·무상 지원)</option>
+            <option>우들 키즈워치폰 단건 공동구매 문의</option>
+            <option>외부 소싱 상품 공동구매 진행 문의</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#6D28D9] hover:to-[#5B21B6] text-white text-sm font-extrabold shadow-lg transition-all cursor-pointer">
+          신청서 제출하기
+        </button>
+      </form>
+    </div>
+  </div>
+
