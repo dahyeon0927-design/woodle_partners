@@ -2,7 +2,7 @@
 <html lang="ko" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>WOODLE PARTNERS | 주식회사 우들 인플루언서 공동구매 파트너십</title>
   <!-- Pretendard Web Font -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -13,6 +13,13 @@
   <script>
     tailwind.config = {
       theme: {
+        screens: {
+          sm: '1px',
+          md: '2px',
+          lg: '3px',
+          xl: '4px',
+          '2xl': '1536px',
+        },
         extend: {
           fontFamily: {
             sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
@@ -31,9 +38,64 @@
     }
   </script>
   <style>
+    @font-face {
+      font-family: 'KblJump';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-5@1.0/KBLJump_RTTF.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'KblJump';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-5@1.0/KBLJump_BTTF.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    .font-kbl-jump {
+      font-family: 'KblJump', 'Pretendard', sans-serif;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -moz-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
       word-break: keep-all;
+      width: 100%;
+      margin: 0;
+      overflow-x: clip;
+    }
+
+    #header-scale-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      transform-origin: top left;
+    }
+
+    #pc-scale-outer {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #pc-stage {
+      width: 100%;
+      transform-origin: top left;
+    }
+
+    /* 1440px 미만 화면(모바일·태블릿·작은 창)에서 PC 16:9 히어로 비율 유지 */
+    html.is-scaled #hero-section {
+      height: 810px;
+      min-height: 810px;
+      max-height: 810px;
     }
 
     /* 스크롤 다운 유도 점 애니메이션 */
@@ -49,7 +111,8 @@
 <body id="top" class="bg-brand-navy text-white antialiased selection:bg-brand-purple selection:text-white">
 
   <!-- [GNB] 최상단 자연스러운 반투명 오버레이 내비게이션 바 -->
-  <header id="main-header" class="fixed top-0 inset-x-0 z-50 bg-black/25 backdrop-blur-sm border-b border-white/10 transition-all duration-300">
+  <div id="header-scale-wrap">
+  <header id="main-header" class="w-full bg-black/25 backdrop-blur-sm border-b border-white/10 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
       
       <!-- 좌측 브랜드 로고 (보라색 아이콘 삭제, 깔끔한 텍스트 로고만 유지) -->
@@ -111,9 +174,14 @@
       </nav>
     </div>
   </header>
+  </div>
+
+  <!-- PC(1440px) 레이아웃을 화면 너비에 맞춰 비율 축소하는 메인 래퍼 -->
+  <div id="pc-scale-outer">
+  <div id="pc-stage">
 
   <!-- [Section 1] 풀스크린 메인 히어로 섹션 -->
-  <section class="relative w-full h-screen min-h-[600px] max-h-[1080px] overflow-hidden flex items-center">
+  <section id="hero-section" class="relative w-full h-screen min-h-[600px] max-h-[1080px] overflow-hidden flex items-center">
     
     <!-- 배경 풀와이드 이미지: 첨부된 키즈룸 이미지 적용 -->
     <img 
@@ -251,7 +319,7 @@
         if (targetEl) {
           e.preventDefault();
           const header = document.getElementById('main-header');
-          const headerHeight = header ? header.offsetHeight : 72;
+          const headerHeight = header ? header.getBoundingClientRect().height : 72;
           const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight;
           window.scrollTo({
             top: Math.max(0, targetTop),
@@ -319,7 +387,7 @@
     // 스크롤 시 헤더 배경 투명도 자연스럽게 전환
     const header = document.getElementById('main-header');
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
+      if (window.scrollY > 20) {
         header.classList.add('bg-slate-950/85', 'backdrop-blur-md', 'shadow-lg');
         header.classList.remove('bg-black/25', 'backdrop-blur-sm');
       } else {
@@ -357,10 +425,8 @@
       e.target.reset();
     }
   </script>
-</body>
-</html>
 
-<!-- ===================================================================== -->
+  <!-- ===================================================================== -->
   <!-- [2번 단락] Business 영역 (3단 입체 누끼 오브제 카드 그리드 전체) -->
   <!-- ===================================================================== -->
   <section id="about" class="relative py-24 sm:py-32 bg-gradient-to-br from-[#F7F8FA] via-[#FFFFFF] to-[#F1F3F6] text-[#111827] overflow-hidden">
@@ -633,15 +699,12 @@
         <span class="hidden md:block absolute right-[10%] lg:right-[15%] bottom-[17%] w-2 h-2 rounded-full bg-purple-200/30"></span>
       </div>
 
-    <!-- 상단 타이틀 영역 (KBL점프체 적용) -->
-    <div class="relative z-10 max-w-3xl mx-auto px-4 text-center pointer-events-none">
-      <h2 class="font-kbl-jump text-2xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-snug">
-        <span class="block">공동구매 주력 상품</span>
-        <span class="block mt-1 sm:mt-1.5 text-amber-300">우들 키즈워치폰</span>
-      </h2>
-    </div>
-
-</h2>
+      <!-- 상단 타이틀 영역 (KBL점프체 적용) -->
+      <div class="relative z-10 max-w-3xl mx-auto px-4 text-center pointer-events-none">
+        <h2 class="font-kbl-jump text-2xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-snug">
+          <span class="block">공동구매 주력 상품</span>
+          <span class="block mt-1 sm:mt-1.5 text-amber-300">우들 키즈워치폰</span>
+        </h2>
         <p class="mt-3 sm:mt-5 mx-auto text-center text-base sm:text-xl lg:text-[22px] font-medium text-white/95 tracking-tight">
           네이버/쿠팡 등 광고 구좌를 제외한 <strong class="text-white font-extrabold underline decoration-amber-300 decoration-2 underline-offset-4">실제 인기순·판매량 1위</strong>
         </p>
@@ -681,17 +744,17 @@
         </div>
 
         <!-- 우측 메타 정보 3줄 세로 배치 -->
-        <div class="hidden xl:flex flex-col gap-2 text-left text-[15px] text-white/95 xl:absolute xl:right-6 2xl:right-14 xl:top-[195px] select-none">
-          <div class="flex items-center gap-3">
-            <span class="w-16 font-extrabold text-white shrink-0">주요 채널</span>
+        <div class="hidden xl:flex flex-col gap-2 text-left text-[13.5px] 2xl:text-[15px] text-white/95 xl:absolute xl:right-2 2xl:right-12 xl:top-[195px] select-none">
+          <div class="flex items-center gap-2.5 2xl:gap-3">
+            <span class="w-14 2xl:w-16 font-extrabold text-white shrink-0">주요 채널</span>
             <span class="text-white/85 font-medium whitespace-nowrap">네이버 쇼핑 · 쿠팡 로켓배송</span>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="w-16 font-extrabold text-white shrink-0">검증 지표</span>
+          <div class="flex items-center gap-2.5 2xl:gap-3">
+            <span class="w-14 2xl:w-16 font-extrabold text-white shrink-0">검증 지표</span>
             <span class="text-white/85 font-medium whitespace-nowrap">실구매 리뷰 4,000건+ · 실시간 랭킹 1위</span>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="w-16 font-extrabold text-white shrink-0">카테고리</span>
+          <div class="flex items-center gap-2.5 2xl:gap-3">
+            <span class="w-14 2xl:w-16 font-extrabold text-white shrink-0">카테고리</span>
             <span class="text-white/85 font-medium whitespace-nowrap">키즈워치폰 부문 판매 1위</span>
           </div>
         </div>
@@ -720,31 +783,11 @@
 <!-- ===================================================================== -->
   <!-- [5번 단락] 생생한 실제 후기 (4번 단락과의 상단 간격 축소 적용) -->
   <!-- ===================================================================== -->
-  <style>
-    @font-face {
-      font-family: 'KblJump';
-      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-5@1.0/KBLJump_RTTF.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'KblJump';
-      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-5@1.0/KBLJump_BTTF.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    .font-kbl-jump {
-      font-family: 'KblJump', 'Pretendard', sans-serif;
-    }
-  </style>
-
   <!-- Matter.js 물리 엔진 CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 
   <!-- 외부 화이트 배경 & 좌우 여백 래퍼 (상단 여백 pt-2 sm:pt-4로 축소하여 4번 단락과 간격 밀착) -->
-  <section id="review-pills-section" class="bg-white pt-2 sm:pt-4 pb-12 sm:pb-16 px-4 sm:px-8 lg:px-12 select-none">
+  <section id="review-pills-section" class="bg-white pt-2 sm:pt-4 pb-12 sm:pb-16 px-4 sm:px-8 lg:px-12 overflow-hidden select-none">
     
     <!-- 둥근 모서리 보라색 메인 컨테이너 -->
     <div class="relative max-w-7xl mx-auto rounded-[50px] sm:rounded-[200px] bg-gradient-to-b from-[#6D28D9] via-[#7C3AED] to-[#8B5CF6] pt-16 sm:pt-20 pb-4 overflow-hidden">
@@ -886,6 +929,19 @@
         const mouse = Mouse.create(stage);
         mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
         mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+        // 모바일 터치 스크롤이 물리 영역에서 막히지 않도록 터치 드래그 이벤트 해제
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+          mouse.element.removeEventListener('touchstart', mouse.mousedown);
+          mouse.element.removeEventListener('touchmove', mouse.mousemove);
+          mouse.element.removeEventListener('touchend', mouse.mouseup);
+        }
+        function syncMouseScale() {
+          const vw = document.documentElement.clientWidth || window.innerWidth;
+          const inv = vw < 1440 ? 1440 / vw : 1;
+          Mouse.setScale(mouse, { x: inv, y: inv });
+        }
+        syncMouseScale();
+        window.addEventListener('resize', syncMouseScale);
 
         const mouseConstraint = MouseConstraint.create(engine, {
           mouse: mouse,
@@ -901,8 +957,8 @@
 
         pillElements.forEach((el, index) => {
           const rect = el.getBoundingClientRect();
-          const pillW = rect.width;
-          const pillH = rect.height;
+          const pillW = el.offsetWidth || rect.width;
+          const pillH = el.offsetHeight || rect.height;
 
           const spreadRatio = [0.28, 0.72, 0.22, 0.52, 0.78, 0.34, 0.66, 0.5][index % 8];
           const randomJitter = (Math.random() - 0.5) * 60;
@@ -958,7 +1014,7 @@
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.15 }
       );
 
       observer.observe(section);
@@ -1023,7 +1079,7 @@
             <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
-            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            <h3 class="text-xl sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
               300대 이상
             </h3>
           </div>
@@ -1046,7 +1102,7 @@
             <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
             </svg>
-            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            <h3 class="text-xl sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
               400대 이상
             </h3>
           </div>
@@ -1069,7 +1125,7 @@
             <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
             </svg>
-            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            <h3 class="text-xl sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
               1,000대 이상
             </h3>
           </div>
@@ -1092,7 +1148,7 @@
             <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
             </svg>
-            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            <h3 class="text-xl sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
               500대 이상
             </h3>
           </div>
@@ -1115,7 +1171,7 @@
             <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
             </svg>
-            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            <h3 class="text-xl sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
               800대 이상
             </h3>
           </div>
@@ -1138,7 +1194,7 @@
             <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white/90 mb-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
             </svg>
-            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            <h3 class="text-xl sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
               400대 이상
             </h3>
           </div>
@@ -1261,7 +1317,7 @@
     </div>
 
     <!-- 4단계 가로 원형 프로세스 다이어그램 (좌 → 우 화살표 연결) -->
-    <div class="max-w-6xl mx-auto">
+    <div class="max-w-[1260px] mx-auto">
       <div class="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-0 select-none">
         
         <!-- [STEP 1] 제품 소싱 (순백색 원 + 보라 텍스트) -->
@@ -1833,12 +1889,67 @@
     </div>
 
   </section>
+  </div><!-- /#pc-stage -->
+  </div><!-- /#pc-scale-outer -->
+
+  <!-- 화면 가로 너비에 맞춰 PC(1440px) 레이아웃을 자동 비율 축소하는 스크립트 -->
+  <script>
+    (function () {
+      var DESIGN_WIDTH = 1440;
+      var outer = document.getElementById('pc-scale-outer');
+      var stage = document.getElementById('pc-stage');
+      var headerWrap = document.getElementById('header-scale-wrap');
+
+      function applyPcScale() {
+        var vw = document.documentElement.clientWidth || window.innerWidth;
+        if (vw < DESIGN_WIDTH) {
+          var scale = vw / DESIGN_WIDTH;
+          document.documentElement.classList.add('is-scaled');
+          if (headerWrap) {
+            headerWrap.style.width = DESIGN_WIDTH + 'px';
+            headerWrap.style.transform = 'scale(' + scale + ')';
+          }
+          if (stage) {
+            stage.style.width = DESIGN_WIDTH + 'px';
+            stage.style.transform = 'scale(' + scale + ')';
+          }
+          if (outer && stage) {
+            outer.style.height = Math.floor(stage.offsetHeight * scale) + 'px';
+          }
+        } else {
+          document.documentElement.classList.remove('is-scaled');
+          if (headerWrap) {
+            headerWrap.style.width = '100%';
+            headerWrap.style.transform = '';
+          }
+          if (stage) {
+            stage.style.width = '100%';
+            stage.style.transform = '';
+          }
+          if (outer) {
+            outer.style.height = '';
+          }
+        }
+      }
+
+      applyPcScale();
+      window.addEventListener('resize', applyPcScale);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(applyPcScale, 80);
+      });
+      window.addEventListener('load', applyPcScale);
+
+      if (window.ResizeObserver && stage) {
+        new ResizeObserver(applyPcScale).observe(stage);
+      }
+    })();
+  </script>
 
   <!-- ===================================================================== -->
   <!-- [간편 셀러 신청 팝업 모달] '셀러 신청하기' 클릭 시 오픈 -->
   <!-- ===================================================================== -->
-  <div id="seller-apply-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm px-4">
-    <div class="relative w-full max-w-md rounded-3xl bg-white p-7 sm:p-9 shadow-2xl">
+  <div id="seller-apply-modal" onclick="if (event.target === this) this.classList.add('hidden')" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm px-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-white text-slate-900 p-7 sm:p-9 shadow-2xl">
       <button 
         type="button" 
         aria-label="닫기"
@@ -1887,4 +1998,6 @@
       </form>
     </div>
   </div>
+</body>
+</html>
 
