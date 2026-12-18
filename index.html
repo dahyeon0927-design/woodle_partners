@@ -1966,8 +1966,8 @@
     })();
   </script>
 
-  <!-- ===================================================================== -->
-  <!-- [간편 셀러 신청 팝업 모달] '셀러 신청하기' 클릭 시 오픈 (체크박스 추가 완료) -->
+<!-- ===================================================================== -->
+  <!-- [간편 셀러 신청 팝업 모달] FormSubmit 메일 연동 완료 -->
   <!-- ===================================================================== -->
   <div id="seller-apply-modal" onclick="if (event.target === this) this.classList.add('hidden')" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm px-4 py-6 overflow-y-auto">
     <div class="relative w-full max-w-md rounded-3xl bg-white text-slate-900 p-7 sm:p-9 shadow-2xl my-auto">
@@ -1992,22 +1992,53 @@
         활동 중인 SNS 채널을 남겨주시면 담당 매니저가 빠르게 안내해 드립니다.
       </p>
 
-      <form onsubmit="event.preventDefault(); alert('셀러 신청이 접수되었습니다. 담당자 확인 후 연락드리겠습니다.'); document.getElementById('seller-apply-modal').classList.add('hidden'); this.reset();" class="mt-6 space-y-4">
+      <form
+        id="seller-apply-form"
+        action="https://formsubmit.co/ooo927@woodle.co.kr"
+        method="POST"
+        class="mt-6 space-y-4"
+      >
+        <!-- FormSubmit 이메일 제목 및 표(table) 형식 설정 -->
+        <input type="hidden" name="_subject" value="[파트너셀러신청] 신규 우들 파트너 셀러 신청이 접수되었습니다." />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">성함 / 활동명 *</label>
-          <input type="text" required placeholder="예: 김우들 / 우들맘" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]" />
+          <input
+            type="text"
+            name="성함_활동명"
+            required
+            placeholder="예: 김우들 / 우들맘"
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]"
+          />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">연락처 *</label>
-          <input type="tel" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]" />
+          <input
+            type="tel"
+            name="연락처"
+            required
+            placeholder="010-0000-0000"
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]"
+          />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">주력 SNS 채널 링크 (인스타그램/블로그/카페 등) *</label>
-          <input type="text" required placeholder="https://instagram.com/..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]" />
+          <input
+            type="text"
+            name="SNS_채널_링크"
+            required
+            placeholder="https://instagram.com/..."
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#6D28D9]"
+          />
         </div>
-         <div>
+        <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">희망 협업 형태</label>
-          <select class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#6D28D9]">
+          <select
+            name="희망_협업_형태"
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#6D28D9]"
+          >
             <option>⭐️소속 파트너 셀러 신청⭐️</option>
             <option>우들 키즈워치폰 단건 공동구매 문의(소속 계약X)</option>
             <option>외부 소싱 상품 단건 공동구매 문의(소속 계약X)</option>
@@ -2020,7 +2051,8 @@
             <input
               type="checkbox"
               id="seller-privacy-agree"
-              name="seller_privacy_agree"
+              name="개인정보_수집_동의"
+              value="동의함"
               required
               class="mt-0.5 w-4 h-4 rounded border border-slate-400 bg-white accent-[#6D28D9] cursor-pointer shrink-0"
             />
@@ -2037,10 +2069,54 @@
           </div>
         </div>
 
-        <button type="submit" class="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#6D28D9] hover:to-[#5B21B6] text-white text-sm font-extrabold shadow-lg transition-all cursor-pointer">
+        <button
+          type="submit"
+          class="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#6D28D9] hover:to-[#5B21B6] text-white text-sm font-extrabold shadow-lg transition-all cursor-pointer"
+        >
           신청서 제출하기
         </button>
       </form>
+
+      <!-- 페이지 이동 없이 백그라운드로 메일 발송 & 완료 안내 스크립트 -->
+      <script>
+        (function () {
+          const form = document.getElementById('seller-apply-form');
+          if (!form) return;
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = '전송 중...';
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+              method: 'POST',
+              body: formData,
+              headers: { 'Accept': 'application/json' }
+            })
+              .then(function (response) {
+                if (response.ok) {
+                  alert('셀러 신청이 정상적으로 접수되었습니다. 담당자 확인 후 연락드리겠습니다.');
+                  form.reset();
+                  document.getElementById('seller-apply-modal').classList.add('hidden');
+                } else {
+                  alert('전송 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+                }
+              })
+              .catch(function () {
+                alert('네트워크 오류가 발생했습니다. 인터넷 연결을 확인 후 다시 시도해 주세요.');
+              })
+              .finally(function () {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+              });
+          });
+        })();
+      </script>
     </div>
   </div>
 </body>
